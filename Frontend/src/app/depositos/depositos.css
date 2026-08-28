@@ -1,0 +1,91 @@
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 25px;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h2, h3 {
+  color: #222;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+form label {
+  font-weight: bold;
+  color: #444;
+}
+
+form input, form select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+form input:focus, form select:focus {
+  border-color: #f1c40f;
+  outline: none;
+}
+
+form button {
+  background-color: #f7c600;
+  color: #000;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: background 0.2s ease;
+}
+
+form button:hover {
+  background-color: #e0b500;
+}
+
+.reporte {
+  border: 1px solid #f1c40f;
+  border-radius: 10px;
+  background-color: #fafafa;
+  padding: 15px;
+  margin-bottom: 25px;
+}
+
+.reporte p {
+  margin: 8px 0;
+  font-size: 15px;
+  color: #333;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+table th {
+  background-color: #f7c600;
+  color: #000;
+  font-weight: bold;
+}
+
+table tr:hover {
+  background-color: #fff9d6; 
+}

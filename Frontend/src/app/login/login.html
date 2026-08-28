@@ -1,0 +1,19 @@
+<section class="base">
+    <div style="margin-top: 10px;">
+        <h1>Iniciar sesión</h1>
+        <form [formGroup]="loginForm" (ngSubmit)="ingresar()" class="form">
+            <label>Nombre</label>
+            <input formControlName="user" type="text" placeholder="Ingrese su nombre">
+
+            <label>Contraseña</label>
+            <input formControlName="password" type="password" placeholder="Ingrese su contraseña">
+
+            @if (error()) {
+            <p style="color: red;">Usuario o contraseña incorrecto</p>
+            }
+
+            <button type="submit" [disabled]="cargando()">{{ cargando() ? 'Ingresando...' : 'Enviar' }}</button>
+        </form>
+        <button class="salir" (click)="logout()">Cerrar sesión</button>
+    </div>
+</section>

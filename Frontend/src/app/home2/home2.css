@@ -1,0 +1,64 @@
+.banner {
+    background-image: url("https://www.pichincha.com/sites/default/files/styles/hero_landing/public/2026-08/Banner-home-Transferencias-en-beneficio-a-Colombia.png.webp?itok=5IvPup7b");
+    background-position: center;
+    height: 420px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.banner h2 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.banner button {
+    background-color: #ffcc00;
+    border: none;
+    padding: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 22px;
+}
+
+.soluciones {
+    text-align: center;
+    padding: 40px;
+}
+
+.soluciones h2{
+    font-size: 35px;
+}
+
+.cards {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 5px 5px 6px rgba(0, 0, 0, 0.1);
+    width: 240px;
+    height: 200px;
+}
+
+.card img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    display: block;
+    margin: 5px auto;
+}

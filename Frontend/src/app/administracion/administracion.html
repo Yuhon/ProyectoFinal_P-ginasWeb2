@@ -1,0 +1,58 @@
+<!-- administracion.component.html -->
+<div class="container">
+  <h2>Crear nuevo usuario</h2>
+  <form [formGroup]="usuarioForm" (ngSubmit)="crearUsuario()">
+    <label>Nombre de usuario:</label>
+    <input type="text" formControlName="nombre" placeholder="Nombre de usuario" />
+
+    <label>Email:</label>
+    <input type="email" formControlName="email" placeholder="correo@ejemplo.com" />
+
+    <label>Contraseña (mín. 8 caracteres):</label>
+    <input type="password" formControlName="contrasenia" placeholder="Contraseña" />
+
+    <label>Rol:</label>
+    <select formControlName="rol">
+      <option value="CLIENTE">Cliente</option>
+      <option value="ADMIN">Administrador</option>
+    </select>
+
+    <label>Saldo inicial:</label>
+    <input type="number" formControlName="saldo" min="0" step="0.01" />
+
+    <button type="submit" [disabled]="usuarioForm.invalid">Crear usuario</button>
+  </form>
+
+  @if (mensajeUsuario()) {
+    <p style="color: green;">{{ mensajeUsuario() }}</p>
+  }
+  @if (errorUsuario()) {
+    <p style="color: red;">{{ errorUsuario() }}</p>
+  }
+
+  <h2>Administración de Usuarios</h2>
+
+  @if (error()) {
+    <p style="color: red;">{{ error() }}</p>
+  }
+
+  <div class="usuarios-grid">
+    @for (usuario of usuarios(); track usuario.id) {
+      <div class="card">
+        <p><strong>Nombre:</strong> {{usuario.nombre}}</p>
+        <p><strong>Email:</strong> {{usuario.email}}</p>
+        <p><strong>Saldo:</strong> ${{usuario.saldo}}</p>
+        <p><strong>Rol:</strong> {{usuario.rol}}</p>
+      </div>
+    } @empty {
+      <p>No hay usuarios registrados.</p>
+    }
+  </div>
+
+  <h2>Reporte general de movimientos</h2>
+  <div class="reporte">
+    <p><strong>Total depósitos (todos los usuarios):</strong> ${{ totalDepositos() }}</p>
+    <p><strong>Total retiros (todos los usuarios):</strong> ${{ totalRetiros() }}</p>
+    <p><strong>Cantidad de movimientos:</strong> {{ movimientos().length }}</p>
+  </div>
+</div>

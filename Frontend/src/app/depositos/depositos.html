@@ -1,0 +1,75 @@
+<div class="container">
+  <h2>Mis movimientos</h2>
+
+  <form [formGroup]="movimientoForm" (ngSubmit)="registrarMovimiento()">
+    <label>Tipo:</label>
+    <select formControlName="tipo">
+      <option value="Depósito">Depósito</option>
+      <option value="Retiro">Retiro</option>
+    </select>
+
+    <label>Monto:</label>
+    <input type="number" formControlName="monto" placeholder="Monto" min="0" step="0.01" />
+
+    <label>Descripción:</label>
+    <input type="text" formControlName="descripcion" placeholder="Ej: Pago de servicios" />
+
+    <button type="submit" [disabled]="movimientoForm.invalid">Registrar movimiento</button>
+  </form>
+
+  @if (mensaje()) {
+    <p style="color: green;">{{ mensaje() }}</p>
+  }
+  @if (error()) {
+    <p style="color: red;">{{ error() }}</p>
+  }
+
+  <h2>Transferir a otra cuenta</h2>
+  <form [formGroup]="transferForm" (ngSubmit)="transferirDinero()">
+    <label>Cuenta destino (nombre de usuario o id):</label>
+    <input type="text" formControlName="destino" placeholder="Ej: cliente2 o 2" />
+
+    <label>Monto:</label>
+    <input type="number" formControlName="monto" placeholder="Monto" min="0" step="0.01" />
+
+    <button type="submit" [disabled]="transferForm.invalid">Transferir</button>
+  </form>
+
+  @if (mensajeTransfer()) {
+    <p style="color: green;">{{ mensajeTransfer() }}</p>
+  }
+  @if (errorTransfer()) {
+    <p style="color: red;">{{ errorTransfer() }}</p>
+  }
+
+  <h3>Reporte</h3>
+  <div class="reporte">
+    <p><strong>Total depósitos:</strong> ${{ totalDepositos() }}</p>
+    <p><strong>Total retiros:</strong> ${{ totalRetiros() }}</p>
+  </div>
+
+  <h3>Historial</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Tipo</th>
+        <th>Monto</th>
+        <th>Descripción</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (m of movimientos(); track m.id) {
+        <tr>
+          <td>{{ m.fecha }}</td>
+          <td>{{ m.tipo }}</td>
+          <td>${{ m.monto }}</td>
+          <td>{{ m.descripcion }}</td>
+        </tr>
+      }
+      @empty {
+        <tr><td colspan="4">Aún no tienes movimientos registrados.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
